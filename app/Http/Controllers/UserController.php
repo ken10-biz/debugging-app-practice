@@ -21,12 +21,19 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        //dd($request->all());→リクエストデータは正しく送信されていたのでコメントアウト
+
+        //\Log::info('User registration attempt', $request->all());
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => bcrypt($request->password),
         ]);
 
+        //\Log::info('User created successfully', ['user_id' => $user->id]);
+        //-\Log:info()で処理の流れを追跡。今回はUser::create()（DB保存処理）の前と後にログを仕込んで確認
+        //ミドルウェアでログを出力するようになったので、コントローラーのログは削除
         return redirect('/users');
     }
 }
